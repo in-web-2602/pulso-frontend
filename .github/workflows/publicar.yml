@@ -58,7 +58,7 @@ jobs:
 
       - name: Armar el sitio con la configuración de producción
         env:
-          API_URL: ${{ vars.___ }}          # 3. ¿Qué variable del repositorio trae la dirección del backend?
+          API_URL: ${{ vars.BACKEND_URL }}          # 3. ¿Qué variable del repositorio trae la dirección del backend?
           EQUIPO: ${{ vars.EQUIPO }}
         run: |
           mkdir _sitio
@@ -69,7 +69,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ___                         # 4. ¿Qué carpeta se publica?
+          path: _sitio                         # 4. ¿Qué carpeta se publica?
 
       - id: despliegue
         uses: actions/deploy-pages@v4
