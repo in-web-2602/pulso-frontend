@@ -1,4 +1,4 @@
-# RUTA BÁSICA · Workflow de publicación con huecos.
+# PLANTILLA (alcance 1) · Workflow de publicación con huecos.
 # Cópialo a .github/workflows/publicar.yml y reemplaza cada ___ (hay 6).
 #
 # Hace tres cosas: corre las pruebas, publica la página en GitHub Pages y la comprueba en vivo.
@@ -16,7 +16,7 @@ run-name: publicar ${{ inputs.version || github.ref_name }}
 
 on:
   push:
-    tags: ["___"]                           # 1. ¿Qué etiquetas deben publicar? (pista: todas las que empiezan por v)
+    tags: ["v*"]                           # 1. ¿Qué etiquetas deben publicar? (pista: todas las que empiezan por v)
   workflow_dispatch:
     inputs:
       version:
@@ -44,7 +44,7 @@ jobs:
       - run: node --test
 
   publicar:
-    needs: ___                              # 2. ¿Qué job tiene que pasar antes de publicar?
+    needs: pruebas                              # 2. ¿Qué job tiene que pasar antes de publicar?
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -58,7 +58,7 @@ jobs:
 
       - name: Armar el sitio con la configuración de producción
         env:
-          API_URL: ${{ vars.___ }}          # 3. ¿Qué variable del repositorio trae la dirección del backend?
+          API_URL: ${{ vars.BACKEND_URL }}          # 3. ¿Qué variable del repositorio trae la dirección del backend?
           EQUIPO: ${{ vars.EQUIPO }}
         run: |
           mkdir _sitio
@@ -69,7 +69,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ___                         # 4. ¿Qué carpeta se publica?
+          path: _sitio                         # 4. ¿Qué carpeta se publica?
 
       - id: despliegue
         uses: actions/deploy-pages@v4
